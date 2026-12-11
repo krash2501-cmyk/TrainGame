@@ -1,0 +1,7 @@
+upload/
+.codex/
+node_modules/
+*.zip
+.env*
+generated_images/
+*.bundle

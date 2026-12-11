@@ -1,0 +1,48 @@
+from playwright.sync_api import sync_playwright
+import os
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path=os.getenv('CHROME',None),args=['--no-sandbox'])
+ def page(tv=False):
+  p=b.new_page(viewport=dict(width=1280,height=900) if tv else dict(width=390,height=844),has_touch=True)
+  p.set_default_timeout(3500)
+  p.on('pageerror',lambda e:print(e))
+  p.goto('http://127.0.0.1:3000')
+  return p
+ a,c,t=page(),page(),page(True)
+ a.fill('#who','Jesse')
+ a.click('#create')
+ a.wait_for_selector('#game')
+ code=a.url.split('=')[-1]
+ c.goto(a.url)
+ c.fill('#who','Blair')
+ c.click('#join')
+ c.wait_for_selector('#game')
+ t.goto(a.url+'&tv')
+ t.wait_for_selector('#game')
+ a.wait_for_function("document.querySelectorAll('#players span').length===2")
+ def xy(i):
+  r=a.locator('[data-id="%s"]'%i).bounding_box()
+  return r['x']+r['width']/2,r['y']+r['height']/2
+ a.mouse.move(*xy(13))
+ a.mouse.down()
+ for i in [24,35]:a.mouse.move(*xy(i),steps=14)
+ a.mouse.up()
+ print(a.inner_text('#confirm'))
+ assert '$4' in a.inner_text('#confirm')
+ a.click('#confirm')
+ for p in [a,c,t]:p.wait_for_selector('#plot path:nth-child(2)')
+ a.tap('#load')
+ t.wait_for_function("document.querySelector('#players').innerText.includes('Timber')")
+ a.touchscreen.tap(*xy(35))
+ a.click('#confirm')
+ a.click('#deliver')
+ for p in [a,c,t]:p.wait_for_function("document.querySelector('#players').innerText.includes('$64')")
+ a.reload()
+ a.wait_for_selector('#end')
+ assert 'Delivered' in a.inner_text('#order')
+ a.click('#end')
+ for p in [a,c,t]:p.wait_for_function("document.querySelector('#status').innerText.includes('Turn 2')")
+ assert 'Your turn' in c.inner_text('#status')
+ assert t.is_hidden('#controls')
+ assert a.is_disabled('#build')
+ print('3 sessions passed')

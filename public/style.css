@@ -1,0 +1,24 @@
+*{box-sizing:border-box}body{margin:0;background:#222c2b;color:#ffedc9;font:16px system-ui;text-align:center}
+body:has(main:not([hidden])){background:linear-gradient(#23221e33,#23221e66),url(terrain.png) center/cover;min-height:100dvh;display:grid;place-items:center}
+main{width:min(92%,410px);padding:36px 24px;background:#202c2bf7;border:5px double #e4bb79;box-shadow:0 16px 60px #26180488;border-radius:12px}
+small{letter-spacing:4px;color:#e7bd80;font-weight:bold}h1,b{font:bold clamp(21px,3vw,36px) Georgia}h1{font-size:clamp(32px,8vw,46px);margin:12px 0 0}
+main p{margin:8px 0 26px;font-size:14px}
+input,button,a{font:600 15px system-ui;padding:11px 14px;border:0;border-radius:7px}
+input,main>button{width:100%;margin-bottom:10px}input{background:#ffefd0;color:#252522;font-size:16px}
+hr{border:0;border-top:1px solid #ffffff33;margin:18px 0 26px}
+button,a{background:#415551;color:white;cursor:pointer;text-decoration:none}
+#create,#join,.selected,#confirm,#deliver:enabled,#load:enabled{background:#f1c17a;color:#332214}
+button:disabled{opacity:.42;cursor:auto}
+header,#tools,#players,#status{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+header{padding:8px 3%;border-bottom:1px solid #ffffff25}header b{margin-right:auto}
+#status{padding:8px;font-weight:bold}
+#windowMap{position:relative;overflow:hidden;touch-action:none;user-select:none;background:#caa367;width:min(100%,130vh);margin:auto;aspect-ratio:16/9;max-height:54dvh}
+body.tv #windowMap{max-height:none;width:min(100%,calc((100dvh - 180px)*1.777))}
+#map{position:absolute;left:0;top:0;transform-origin:0 0;background:url(terrain.png) center/100% 100%;cursor:crosshair}
+text{font:bold 24px Georgia;fill:#301d10;stroke:#ffebba;stroke-width:6;paint-order:stroke;text-anchor:middle}
+#zoom{position:absolute;bottom:8px;right:8px;display:flex;gap:4px}#zoom button{background:#192c29df}
+#players{padding:10px;font-size:14px}#players span{border-left:6px solid;padding:5px 9px;background:#ffffff12}
+footer{padding:0 8px 12px;max-width:720px;margin:auto}
+article{padding:10px;color:#382818;background:#f8e6c4;border-radius:6px;margin-bottom:10px;font:bold 17px Georgia}
+#hint{font-size:14px;margin:9px auto}output{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);padding:10px;background:#812f1c;color:white;border-radius:8px;width:max-content;max-width:95%}
+@media(max-width:700px){#windowMap{aspect-ratio:auto;height:44dvh}button,a{padding:11px 8px;font-size:14px}#tools{gap:5px}#players{gap:5px;padding:7px 0;font-size:13px}article{font-size:15px}header{padding:7px}body.tv #windowMap{width:100%}}

@@ -1,0 +1,32 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Train Game · Sierra Crossing</title>
+<link rel=stylesheet href=/style.css>
+<main id=lobby>
+<small>★　 TRAIN GAME 　★</small><h1>Sierra Crossing</h1>
+<p>Northern California & western Nevada</p>
+<input id=who placeholder="Your name" maxlength=16>
+<button id=create>Create room</button>
+<hr><input id=room placeholder="Room code" maxlength=6>
+<div><button id=join>Join game</button> <button id=watch>Watch on TV</button></div>
+</main>
+<section hidden id=game>
+<header><b>Sierra Crossing</b><button id=invite></button><a id=tv target=_blank>TV ↗</a></header>
+<div id=status></div>
+<div id=windowMap>
+<svg id=map viewBox="0 0 1200 675"><defs>
+<filter id="rough" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="675"><feTurbulence baseFrequency=".35" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+<g id=engine stroke="#301f16" stroke-width="2">
+<path fill="currentColor" d="M-32 0v-35h27v9h23v-12h-4v-5h16v5h-4v13q9 4 7 18l8 7z"/>
+<path fill="#322924" d="M-36-36h34v5h-34zM-26-27h14v12h-14zM-34-8h67v6h-67z"/>
+<path stroke="#f8c165" d="M0-24v15m19-15v15M-31-11h61"/>
+<g fill="#30251c" stroke="#efbf6c"><circle cx="-21" r="9"/><circle r="9"/><circle cx="21" r="7"/><path d="M-21 0H21"/></g></g></defs>
+<g id=plot></g></svg>
+<div id=zoom><button id=plus>+</button><button id=minus>−</button><button id=fit>Fit</button></div>
+</div>
+<div id=players></div>
+<footer id=controls>
+<article id=order></article>
+<div id=tools><button id=build>Build</button><button id=move>Move</button><button id=load>Load</button><button id=deliver>Deliver</button><button id=end>End turn</button></div>
+<p id=hint></p><div id=decision><button id=cancel>Cancel</button> <button id=confirm></button></div>
+</footer></section>
+<output id=notice hidden></output>
+<script type=module src=/app.js></script></html>
